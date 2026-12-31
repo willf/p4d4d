@@ -1,13 +1,18 @@
 ---
 layout: default
-title: "A commentary on Kelly James Clark’s *Return to Reason* by a simple creature unlettered."
+title: 'A commentary on Kelly James Clark’s *Return to Reason* by a simple creature unlettered, or "''Plantinga for Dummies'' for Dummies"'
 ---
+
 <section id="books">
   <h2>Contents</h2>
   {% assign intro = collections.all | where: "url", "/introduction/" | first %}
-  <p class="introduction"><a href="{{ intro.url | url }}">{{ intro.data.title | escape }}</a></p>
+  <p class="introduction">
+    <a href="{{ intro.url | url }}">{{ intro.data.title | escape }}</a>
+  </p>
   <section class="book">
-    <h3><a href="{{ '/p4d4d/' | url }}"><i>{{ books.p4d4d.title }}</i></a></h3>
+    <h3>
+      <a href="{{ '/p4d4d/' | url }}"><i>{{ books.p4d4d.title }}</i></a>
+    </h3>
     <p class="byline">{{ books.p4d4d.author }}</p>
     {% include "contents.html", key: "p4d4d" %}
   </section>
