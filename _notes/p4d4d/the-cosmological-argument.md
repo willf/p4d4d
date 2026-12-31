@@ -18,3 +18,14 @@ Clark notes that a theist usually starts with an assumption that it's all right 
 But just because the theist has hope, it doesn't mean they're _right._ In fact, the argument that the universe must have a cause is weak sauce: it doesn't get you to a hopeful universe, just a caused one. The _God of the philosophers_ isn't necessarily a God who would have our best interests in mind.
 
 Kelly leaves us here, agreeding that the cosmological argument doesn't get us very far (if our goal is to argue for something like the Christian God).
+
+<pre class='poem'>
+Why is their something
+When there could be nothing?
+What or who made the universe?
+Maybe God did,
+But who or what made God?
+And would this be a God I even want to know?
+</pre>
+
+Name checks: Richard Taylor, Bertrand Russell.
