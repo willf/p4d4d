@@ -1,5 +1,7 @@
 # ‘Plantinga for Dummies’ for Dummies
 
+[Read the blog on GitHub Pages](https://willf.github.io/p4d4d/)
+
 ## Edit an existing entry
 
 For your own [Introduction](introduction.md), replace the ellipsis below `# Introduction` with your writing. This page appears before the book title. Use `chapter: 0` in a reading note for Clark’s Introduction.
