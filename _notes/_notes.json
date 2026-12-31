@@ -1,0 +1,5 @@
+{
+  "layout": "note",
+  "section": 0,
+  "permalink": "/notes/{{ page.filePathStem | remove_first: '/_notes/' }}/"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "p4d4d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=4047"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.7",
+    "js-yaml": "^4.1.1",
+    "markdown-it": "^14.3.3"
+  }
+}

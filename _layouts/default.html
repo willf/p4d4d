@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% assign plainTitle = title | default: site.title | markdownInline | strip_html | strip %}
+  <title>{{ plainTitle | escape }}{% if title and page.url != '/' %} · {{ site.title | escape }}{% endif %}</title>
+  <link rel="icon" href="{{ '/favicon.ico' | url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | url }}">
+  {% include "social.html" %}
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('reading-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // Keep the system theme when storage is unavailable.
+    }
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+</head>
+<body id="top">
+  <header>
+    {% assign masthead = site.title | replace: "’ for Dummies", "’ <span>for Dummies</span>" %}
+    {% if page.url == '/' %}
+      <h1>{{ title | markdownInline }}</h1>
+    {% else %}
+      <a href="{{ '/' | url }}">{{ masthead }}</a>
+    {% endif %}
+  </header>
+  <main>{{ content }}</main>
+  <footer>
+    <nav aria-label="Site">
+      <a href="{{ '/' | url }}#books">Contents</a>
+      <a href="{{ '/about/' | url }}">About</a>
+      <button id="theme" type="button" hidden></button>
+    </nav>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function isDark() {
+      return root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+    }
+
+    function updateThemeButton() {
+      const dark = isDark();
+      themeButton.textContent = dark ? '◐' : '◑';
+      themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeButton.setAttribute('aria-label', themeButton.title);
+    }
+
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = isDark() ? 'light' : 'dark';
+      updateThemeButton();
+      try {
+        localStorage.setItem('reading-theme', root.dataset.theme);
+      } catch {
+        // The selection still applies to this page.
+      }
+    });
+    systemDark.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    themeButton.hidden = false;
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{% assign work = books[book] %}
+<article>
+  <p class="byline">{{ work.author | escape }}</p>
+  <h1><i>{{ work.title | escape }}</i></h1>
+  {% include "contents.html", key: book %}
+</article>

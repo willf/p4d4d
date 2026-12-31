@@ -1,0 +1,56 @@
+p4d4d:
+  title: Return to Reason
+  author: Kelly James Clark
+  volume: I
+  introduction: Introduction
+  parts:
+    1: I. The Way of Argument
+    3: II. The Way of Reason
+  chapters:
+    - "Proving God's Existence: Problems and Prospects"
+    - God and Evil
+    - "The Irrelevance of Evidentialism: God—Hypothesis or Person?"
+  sections:
+    1:
+      - Introduction
+      - The Cosmological Argument
+      - The Argument from Design
+      - God and Probability
+      - The Nature of Proof
+      - Evangelical Apologetics
+      - Conclusion
+    2:
+      - Evil and Design
+      - The Problem Stated
+      - Theodicy or Defense?
+      - Plantinga's Free Will Defense
+      - Too Much Evil?
+      - Job's Warning
+      - The Existential Problem of Evil
+      - Conclusion
+    3:
+      - Introduction
+      - "W. K. Clifford: The Ethics of Belief"
+      - "William James: The Will to Believe"
+      - "C. S. Lewis: On Obstinacy in Belief"
+      - "Alvin Plantinga: God and Other Minds"
+      - Conclusion
+plantinga:
+  title: Warranted Christian Belief
+  author: Alvin Plantinga
+  volume: II
+  chapters:
+    - Kant
+    - Kaufman and Hick
+    - Justification and the Classical Picture
+    - Rationality
+    - Warrant and the Freud-and-Marx Complaint
+    - Warranted Belief in God
+    - Sin and Its Cognitive Consequences
+    - "The Extended Aquinas/Calvin Model: Revealed to Our Minds"
+    - "The Testimonial Model: Sealed Upon Our Hearts"
+    - Objections
+    - Defeaters and Defeat
+    - Two (or More) Kinds of Scripture Scholarship
+    - Postmodernism and Pluralism
+    - Suffering and Evil

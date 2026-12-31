@@ -1,0 +1,49 @@
+{% assign work = books[key] %}
+{% assign entries = collections.notes | where: "data.book", key %}
+{% assign numbers = entries | map: "data.chapter" %}
+{% if work.introduction %}
+  {% assign numbers = numbers | push: 0 %}
+{% endif %}
+{% for chapter_title in work.chapters %}
+  {% assign numbers = numbers | push: forloop.index %}
+{% endfor %}
+{% assign numbers = numbers | uniq | sort %}
+<ol class="chapters">
+  {% for number in numbers %}
+    {% assign pieces = entries | where: "data.chapter", number %}
+    {% assign index = number | minus: 1 %}
+    {% assign headings = work.sections[number] %}
+    <li>
+      {% if work.parts[number] %}
+        <h4 class="part">{{ work.parts[number] | escape }}</h4>
+      {% endif %}
+      {% if number == 0 %}
+        <i>{{ work.introduction | default: "Opening notes" }}</i>
+      {% else %}
+        <span class="number">{{ number }}.</span>
+        {{ work.chapters[index] | escape }}
+      {% endif %}
+      {% if pieces == empty %}
+        <span class="pending" aria-label="No notes yet" role="img">…</span>
+      {% endif %}
+      {% for entry in pieces %}
+        {% if entry.data.section == 0 or entry.data.section > headings.size or headings == nil %}
+          {% include "entry-link.html", note: entry %}
+        {% endif %}
+      {% endfor %}
+      {% if headings %}
+        <ol class="sections">
+          {% for heading in headings %}
+            {% assign matches = pieces | where: "data.section", forloop.index %}
+            <li>
+              {{ heading | escape }}
+              {% for entry in matches %}
+                {% include "entry-link.html", note: entry %}
+              {% endfor %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>

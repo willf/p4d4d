@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% assign work = books[book] %}
+{% assign entries = collections.notes | where: "data.book", book %}
+<article>
+  <a href="{{ book | prepend: '/' | append: '/' | url }}">← <i>{{ work.title | markdownInline | strip_html | escape }}</i></a>
+  {% assign chapter_index = chapter | minus: 1 %}
+  {% assign section_index = section | minus: 1 %}
+  {% assign headings = work.sections[chapter] %}
+  <p class="label">
+    {% if chapter == 0 %}
+      {{ work.introduction | default: "Opening notes" }}
+    {% else %}
+      Chapter {{ chapter }} · {{ work.chapters[chapter_index] | escape }}
+    {% endif %}
+    {% if section > 0 %}
+      · § {{ section }} {{ headings[section_index] | escape }}
+    {% endif %}
+    {% if sample %} · Sample{% endif %}
+  </p>
+  <h1>{{ title | markdownInline | strip_html | escape }}</h1>
+  {{ content }}
+  <nav class="paging" aria-label="Reading order">
+    {% for entry in entries %}
+      {% if entry.url == page.url %}
+        {% unless forloop.first %}
+          {% assign previous_index = forloop.index0 | minus: 1 %}
+          {% assign prev = entries[previous_index] %}
+          <a href="{{ prev.url | url }}">← {{ prev.data.title | markdownInline | strip_html | escape }}</a>
+        {% endunless %}
+        {% assign following = entries[forloop.index] %}
+        {% if following %}<a href="{{ following.url | url }}">{{ following.data.title | markdownInline | strip_html | escape }} →</a>{% endif %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+</article>

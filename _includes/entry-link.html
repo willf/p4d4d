@@ -1,0 +1,5 @@
+<div class="row">
+  {% if note.data.section > 0 and headings == nil %}<small>§ {{ note.data.section }}</small>{% endif %}
+  <a href="{{ note.url | url }}">{{ note.data.title | markdownInline | strip_html | escape }}</a>
+  {% if note.data.sample %}<small><i>sample</i></small>{% endif %}
+</div>
